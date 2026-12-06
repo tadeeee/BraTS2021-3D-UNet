@@ -10,7 +10,9 @@ challenge: **enhancing tumor (ET)**, **tumor core (TC)** and **whole tumor (WT)*
 
 📄 **Full technical report:** [PDF](report/BraTS2021_UNet_Report.pdf) · [Word](report/BraTS2021_UNet_Report.docx)
 
-📦 **Pretrained weights:** [Releases](https://github.com/tadeeee/BraTS2021-3D-UNet/releases)
+📦 **Pretrained weights:** [Kaggle Model](https://www.kaggle.com/models/tadeghahremanian/brats2021-3d-u-net) · [GitHub Releases](https://github.com/tadeeee/BraTS2021-3D-UNet/releases)
+
+▶️ **Run it on Kaggle:** [evaluation notebook](https://www.kaggle.com/code/tadeghahremanian/3d-u-net-for-brats-2021-evaluation) — reproduces the test results below on a free Kaggle T4 GPU
 
 ![Before and after brain-box inference](report/figures/before_after.png)
 *Ground truth vs. predictions before (A) and after (B) brain-box inference on held-out test patients
@@ -31,13 +33,19 @@ analysing the cases the model failed on revealed a train/inference mismatch: tra
 patches while inference covered the full volume. Running inference on the brain bounding box
 (`--crop_brain`) raised test WT Dice from 0.885 to 0.928 without re-training (see report, Section 6).
 
+**Reproducibility.** Re-running the evaluation from scratch on Kaggle (Tesla T4, fresh environment, data split re-created
+with seed 42) gave **identical numbers** to the 4th decimal on all metrics.
+
 The split is a private 80/10/10 split of the public training data (seed 42), so the numbers are
 **not directly comparable** to the official BraTS 2021 leaderboard.
 
 ## Pretrained weights
 
-Download `best.pt` from the [Releases](https://github.com/tadeeee/BraTS2021-3D-UNet/releases) page
-into `runs/dynunet_128/` and run step 4 below; no training is needed to reproduce the test results.
+Download `best.pt` from the [Kaggle Model page](https://www.kaggle.com/models/tadeghahremanian/brats2021-3d-u-net)
+(or GitHub Releases) into `runs/dynunet_128/` and run step 4 below; no training is needed to reproduce the test results.
+The simplest way is the [Kaggle notebook](https://www.kaggle.com/code/tadeghahremanian/3d-u-net-for-brats-2021-evaluation),
+which attaches the data and the model automatically (≈ 1 h 45 min on a T4 with TTA; GPUs without native bfloat16
+support, such as the T4, are slower than an RTX 30/40-series card).
 
 ## Files
 
