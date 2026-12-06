@@ -1,0 +1,7 @@
+# install torch first (see setup_env.sh), then: pip install -r requirements.txt
+monai[nibabel,tqdm]==1.4.0
+numpy<2.0
+nibabel>=5.0
+tensorboard
+matplotlib
+scipy

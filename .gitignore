@@ -1,0 +1,8 @@
+cache/
+cache_smoke/
+tmp/
+runs/
+data/
+*.pt
+*.nii.gz
+__pycache__/

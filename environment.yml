@@ -1,0 +1,15 @@
+name: brats
+channels: [defaults]
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1
+      - torchvision==0.20.1
+      - monai[nibabel,tqdm]==1.4.0
+      - numpy<2.0
+      - nibabel>=5.0
+      - tensorboard
+      - matplotlib
+      - scipy
