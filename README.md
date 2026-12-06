@@ -1,11 +1,20 @@
 # 3D U-Net for Brain Tumor Segmentation — BraTS 2021 Task 1
 
+![Python](https://img.shields.io/badge/Python-3.10-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-ee4c2c) ![MONAI](https://img.shields.io/badge/MONAI-1.4-0a7d5a) ![Test WT Dice](https://img.shields.io/badge/Test%20WT%20Dice-0.928-success)
+
 Author: **Tadeh Ghahremanians** — trial project for FiveBrane (Yerevan), December 2026.
 
 A 3D U-Net (nnU-Net-style `DynUNet` from MONAI) trained on the RSNA-ASNR-MICCAI BraTS 2021
 training set (1,251 cases, 4 MRI sequences) to segment the three glioma sub-regions used in the
 challenge: **enhancing tumor (ET)**, **tumor core (TC)** and **whole tumor (WT)**.
-The full write-up is in `report/BraTS2021_UNet_Report.pdf`.
+
+📄 **Full technical report:** [PDF](report/BraTS2021_UNet_Report.pdf) · [Word](report/BraTS2021_UNet_Report.docx)
+
+📦 **Pretrained weights:** [Releases](https://github.com/tadeeee/BraTS2021-3D-UNet/releases)
+
+![Before and after brain-box inference](report/figures/before_after.png)
+*Ground truth vs. predictions before (A) and after (B) brain-box inference on held-out test patients
+(red: necrotic core, green: edema, yellow: enhancing tumor).*
 
 ## Results (held-out test split, 125 patients)
 
@@ -24,6 +33,11 @@ patches while inference covered the full volume. Running inference on the brain 
 
 The split is a private 80/10/10 split of the public training data (seed 42), so the numbers are
 **not directly comparable** to the official BraTS 2021 leaderboard.
+
+## Pretrained weights
+
+Download `best.pt` from the [Releases](https://github.com/tadeeee/BraTS2021-3D-UNet/releases) page
+into `runs/dynunet_128/` and run step 4 below; no training is needed to reproduce the test results.
 
 ## Files
 
