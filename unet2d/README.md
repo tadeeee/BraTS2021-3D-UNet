@@ -66,6 +66,21 @@ All runs: 1,001 training studies, 60 epochs, best epoch by validation mean Dice.
 **Selected configuration for the next steps:** `--base 32 --lr 3e-4 --loss dicebce --pos_frac 0.5`
 (val mean Dice 0.888, ~40 min per run on an RTX 4090 Laptop GPU).
 
+## Full-data baseline with the selected configuration (3 seeds)
+
+`--base 32 --lr 3e-4 --loss dicebce --pos_frac 0.5`, 1,001 training studies, best epoch chosen on validation.
+Test evaluation: brain-box inference + CC cleanup + small-ET removal, **no TTA** (same protocol for all later core-set runs).
+
+| Split | Dice ET | Dice TC | Dice WT | Mean Dice |
+|---|---|---|---|---|
+| Validation (125) | 0.854 ± 0.002 | 0.888 ± 0.002 | 0.919 ± 0.001 | **0.887 ± 0.0015** |
+| Test (125, fixed) | 0.848 ± 0.004 | 0.887 ± 0.006 | 0.926 ± 0.001 | **0.887 ± 0.0035** |
+
+(mean ± standard deviation over seeds 1, 2, 3; run names `full_seed1..3`.)
+Seed-to-seed variation on the test set is about ±0.0035 in mean Dice (±0.006 for TC), so core-set results
+should be compared as mean ± sd over several seeds, and differences below ~0.007 treated as not significant.
+For reference, the 3D U-Net reaches 0.855 / 0.895 / 0.928 (ET / TC / WT) on the same test set (with TTA).
+
 Default 2D settings (base run): classic U-Net, base 32 feature maps, instance norm, 192×192 slices, 16 slices per
 study (2/3 centred on tumour), 4 studies per batch (64 slices), AdamW lr 1e-3, cosine schedule, 60 epochs,
 Dice + BCE loss, bfloat16 mixed precision.
