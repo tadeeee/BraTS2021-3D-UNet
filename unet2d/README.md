@@ -34,6 +34,38 @@ python unet2d/export_test_predictions.py                                       #
 | 2D U-Net (`base`, epoch 57/60) | 2.0 M | ~45 min | 0.851 | 0.889 | 0.922 | 3.0 mm |
 | 3D U-Net (root of this repository) | 31.2 M | ~6.5 h | 0.855 | 0.901 | 0.930 | 2.8 mm |
 
-Default 2D settings: classic U-Net, base 32 feature maps, instance norm, 192×192 slices, 16 slices per
+## Hyper-parameter sweeps (validation set, raw model output, mean Dice of TC / WT / ET)
+
+All runs: 1,001 training studies, 60 epochs, best epoch by validation mean Dice. Full tables: `results/`.
+
+**Sweep 1** — learning rate × model width × loss (8 runs)
+
+| | base 16 (0.5 M) | base 32 (2.0 M) |
+|---|---|---|
+| lr 1e-3, Dice+BCE | 0.8766 | 0.8810 |
+| lr 1e-3, Dice+Focal | 0.8759 | 0.8800 |
+| lr 3e-4, Dice+BCE | 0.8781 | 0.8868 |
+| lr 3e-4, Dice+Focal | 0.8768 | **0.8872** |
+
+**Sweep 2** — width × fraction of tumour-centred slices (`pos_frac`), lr 3e-4, Dice+BCE (6 runs)
+
+| | pos_frac 0.5 | pos_frac 0.67 | pos_frac 0.9 |
+|---|---|---|---|
+| base 32 (2.0 M, ~0.7 h) | **0.8884** | 0.8847 | 0.8819 |
+| base 48 (4.4 M, ~1.0 h) | 0.8851 | 0.8861 | 0.8840 |
+
+**Findings**
+- Run-to-run noise is about ±0.002: identical settings gave 0.8829 vs 0.8810 (lr 1e-3) and 0.8868 vs 0.8847
+  (lr 3e-4, pos_frac 0.67). Differences below ~0.004 should not be over-interpreted; core-set comparisons
+  should use several seeds per setting.
+- Lower learning rate (3e-4) and width 32 instead of 16 help (+0.005 and +0.01).
+- Width 48 brings no gain over 32 and trains 50 % slower; the loss type (BCE vs focal) makes no difference.
+- Too many tumour-centred slices (pos_frac 0.9) is slightly worse, probably because the model sees fewer
+  tumour-free slices.
+
+**Selected configuration for the next steps:** `--base 32 --lr 3e-4 --loss dicebce --pos_frac 0.5`
+(val mean Dice 0.888, ~40 min per run on an RTX 4090 Laptop GPU).
+
+Default 2D settings (base run): classic U-Net, base 32 feature maps, instance norm, 192×192 slices, 16 slices per
 study (2/3 centred on tumour), 4 studies per batch (64 slices), AdamW lr 1e-3, cosine schedule, 60 epochs,
 Dice + BCE loss, bfloat16 mixed precision.

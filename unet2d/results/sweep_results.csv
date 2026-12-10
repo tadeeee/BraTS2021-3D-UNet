@@ -1,0 +1,16 @@
+name,n_train,arch,base,norm,dropout,patch,slices_per_case,pos_frac,cases_per_batch,epochs,lr,loss,params_M,best_epoch,val_TC,val_WT,val_ET,val_mean,train_hours
+base,1001,basicunet2d,32,instance,0.0,192,16,0.67,4,60,0.001,dicebce,1.98,57,0.8826,0.9166,0.8494,0.8829,0.91
+sw_lr0.001_base16_lossdicebce,1001,basicunet2d,16,instance,0.0,192,16,0.67,4,60,0.001,dicebce,0.50,57,0.8768,0.9127,0.8403,0.8766,0.60
+sw_lr0.001_base16_lossdicefocal,1001,basicunet2d,16,instance,0.0,192,16,0.67,4,60,0.001,dicefocal,0.50,57,0.8762,0.9087,0.8428,0.8759,0.60
+sw_lr0.001_base32_lossdicebce,1001,basicunet2d,32,instance,0.0,192,16,0.67,4,60,0.001,dicebce,1.98,57,0.8820,0.9141,0.8469,0.8810,0.71
+sw_lr0.001_base32_lossdicefocal,1001,basicunet2d,32,instance,0.0,192,16,0.67,4,60,0.001,dicefocal,1.98,57,0.8793,0.9122,0.8486,0.8800,0.73
+sw_lr0.0003_base16_lossdicebce,1001,basicunet2d,16,instance,0.0,192,16,0.67,4,60,0.0003,dicebce,0.50,42,0.8779,0.9149,0.8414,0.8781,0.60
+sw_lr0.0003_base16_lossdicefocal,1001,basicunet2d,16,instance,0.0,192,16,0.67,4,60,0.0003,dicefocal,0.50,57,0.8722,0.9116,0.8468,0.8768,0.60
+sw_lr0.0003_base32_lossdicebce,1001,basicunet2d,32,instance,0.0,192,16,0.67,4,60,0.0003,dicebce,1.98,57,0.8859,0.9186,0.8560,0.8868,0.71
+sw_lr0.0003_base32_lossdicefocal,1001,basicunet2d,32,instance,0.0,192,16,0.67,4,60,0.0003,dicefocal,1.98,42,0.8896,0.9183,0.8536,0.8872,0.73
+sw2_base32_pos_frac0.5,1001,basicunet2d,32,instance,0.0,192,16,0.5,4,60,0.0003,dicebce,1.98,57,0.8894,0.9218,0.8539,0.8884,0.66
+sw2_base32_pos_frac0.67,1001,basicunet2d,32,instance,0.0,192,16,0.67,4,60,0.0003,dicebce,1.98,51,0.8828,0.9194,0.8518,0.8847,0.66
+sw2_base32_pos_frac0.9,1001,basicunet2d,32,instance,0.0,192,16,0.9,4,60,0.0003,dicebce,1.98,45,0.8807,0.9147,0.8503,0.8819,0.66
+sw2_base48_pos_frac0.5,1001,basicunet2d,48,instance,0.0,192,16,0.5,4,60,0.0003,dicebce,4.45,54,0.8864,0.9198,0.8490,0.8851,1.00
+sw2_base48_pos_frac0.67,1001,basicunet2d,48,instance,0.0,192,16,0.67,4,60,0.0003,dicebce,4.45,57,0.8913,0.9214,0.8457,0.8861,1.00
+sw2_base48_pos_frac0.9,1001,basicunet2d,48,instance,0.0,192,16,0.9,4,60,0.0003,dicebce,4.45,60,0.8847,0.9175,0.8499,0.8840,1.00
