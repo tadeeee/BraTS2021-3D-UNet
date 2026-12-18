@@ -1,0 +1,10 @@
+images total: 315280   seed: 42   val fraction: 0.2
+
+kcenter  5%:  15764 = train 12611 + val 3153   patients=1102  modalities={'flair': 4986, 't1': 3800, 't1ce': 3705, 't2': 3273}
+random   5%:  15764 = train 12611 + val 3153   patients=1126  modalities={'flair': 3950, 't1': 3899, 't1ce': 3986, 't2': 3929}
+kcenter 10%:  31528 = train 25222 + val 6306   patients=1126  modalities={'flair': 9022, 't1': 7626, 't1ce': 7575, 't2': 7305}
+random  10%:  31528 = train 25222 + val 6306   patients=1126  modalities={'flair': 7854, 't1': 7906, 't1ce': 7756, 't2': 8012}
+kcenter 20%:  63056 = train 50445 + val 12611   patients=1126  modalities={'flair': 16333, 't1': 16369, 't1ce': 14851, 't2': 15503}
+random  20%:  63056 = train 50445 + val 12611   patients=1126  modalities={'flair': 15709, 't1': 15776, 't1ce': 15833, 't2': 15738}
+kcenter 30%:  94584 = train 75667 + val 18917   patients=1126  modalities={'flair': 24573, 't1': 24296, 't1ce': 22511, 't2': 23204}
+random  30%:  94584 = train 75667 + val 18917   patients=1126  modalities={'flair': 23628, 't1': 23421, 't1ce': 23721, 't2': 23814}

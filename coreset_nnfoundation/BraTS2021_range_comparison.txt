@@ -1,0 +1,18 @@
+BraTS 2021 - common slice range (Min/Max vs Mean vs Median)
+============================================================
+Patients: 1251
+
+Min/Max:
+  range: 0 - 149   N_slice = 150
+  1126 x 4 x N = 675600   10% core-set = 67560
+  tumor slices covered: 100.0%
+
+Mean:
+  range: 48 - 113   N_slice = 66
+  1126 x 4 x N = 297264   10% core-set = 29726
+  tumor slices covered: 76.6%
+
+Median:
+  range: 47 - 116   N_slice = 70
+  1126 x 4 x N = 315280   10% core-set = 31528
+  tumor slices covered: 79.7%
